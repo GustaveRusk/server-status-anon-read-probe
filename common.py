@@ -80,8 +80,8 @@ def _alive(pid):
     try:
         if os.name == "nt":
             out = subprocess.run(["tasklist", "/FI", "PID eq %d" % pid],
-                                 capture_output=True, text=True, timeout=8)
-            return str(pid) in (out.stdout or "")
+                                 capture_output=True, timeout=8)
+            return str(pid) in _decode_out(out.stdout)
         os.kill(pid, 0)
         return True
     except Exception:
