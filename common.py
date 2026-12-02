@@ -34,6 +34,9 @@ def _headers(extra=None):
         "Accept": "application/json, text/plain, */*",
         "Accept-Encoding": "gzip",
         "Referer": API_HOST + "/",
+        # 部分隧道/反代会对浏览器 UA 返回警告页，跳过它
+        "ngrok-skip-browser-warning": "1",
+        "Cache-Control": "no-cache",
     }
     if extra:
         h.update(extra)
